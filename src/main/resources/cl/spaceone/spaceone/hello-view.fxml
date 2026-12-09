@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.spaceone.controller.MainController"
+            prefWidth="1100"
+            prefHeight="720"
+            style="-fx-background-color: #F5F7FB;">
+
+    <!-- ENCABEZADO -->
+    <top>
+        <VBox spacing="8"
+              style="-fx-background-color: #172B4D;">
+            <padding>
+                <Insets top="20" right="30"
+                        bottom="20" left="30"/>
+            </padding>
+
+            <Label text="SPACEONE"
+                   style="-fx-font-size: 28px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Sistema de Gestión de Reservas Corporativas"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #CBD5E1;"/>
+
+            <Label text="Providencia, Santiago de Chile"
+                   style="-fx-font-size: 12px;
+                          -fx-text-fill: #94A3B8;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+
+                <!-- ============================ -->
+                <!-- EMPRESAS -->
+                <!-- ============================ -->
+
+                <Tab text="Empresas">
+                    <content>
+                        <VBox spacing="12"
+                              style="-fx-background-color: #F5F7FB;">
+                            <padding>
+                                <Insets top="15" right="25"
+                                        bottom="15" left="25"/>
+                            </padding>
+
+                            <Label text="Gestión de Empresas"
+                                   style="-fx-font-size: 23px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #172B4D;"/>
+
+                            <GridPane hgap="15" vgap="10">
+
+                                <Label text="RUT"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+
+                                <TextField fx:id="txtRutEmpresa"
+                                           promptText="Ej: 76.123.456-7"
+                                           prefWidth="200"
+                                           GridPane.columnIndex="0"
+                                           GridPane.rowIndex="1"/>
+
+                                <Label text="Razón social"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="0"/>
+
+                                <TextField fx:id="txtRazonSocial"
+                                           promptText="Nombre de la empresa"
+                                           prefWidth="280"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="1"/>
+
+                                <Label text="Correo electrónico"
+                                       GridPane.columnIndex="2"
+                                       GridPane.rowIndex="0"/>
+
+                                <TextField fx:id="txtCorreoEmpresa"
+                                           promptText="contacto@empresa.cl"
+                                           prefWidth="240"
+                                           GridPane.columnIndex="2"
+                                           GridPane.rowIndex="1"/>
+
+                                <Label text="Teléfono"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="2"/>
+
+                                <TextField fx:id="txtTelefonoEmpresa"
+                                           promptText="912345678"
+                                           GridPane.columnIndex="0"
+                                           GridPane.rowIndex="3"/>
+                            </GridPane>
+
+                            <HBox spacing="10">
+                                <Button text="Registrar empresa"
+                                        prefWidth="150"
+                                        onAction="#registrarEmpresa"
+                                        style="-fx-background-color: #2563EB;
+                                               -fx-text-fill: white;"/>
+
+                                <Button text="Guardar cambios"
+                                        prefWidth="140"
+                                        onAction="#guardarCambiosEmpresa"/>
+
+                                <Button text="Eliminar"
+                                        prefWidth="100"
+                                        onAction="#eliminarEmpresa"/>
+
+                                <Button text="Limpiar"
+                                        prefWidth="100"
+                                        onAction="#limpiarFormulario"/>
+                            </HBox>
+
+                            <HBox spacing="12"
+                                  alignment="CENTER_LEFT">
+                                <Label text="Buscar empresa:"/>
+
+                                <TextField fx:id="txtBuscarEmpresa"
+                                           promptText="Buscar por RUT o razón social"
+                                           prefWidth="300"/>
+                            </HBox>
+
+                            <TableView fx:id="tablaEmpresas"
+                                       prefHeight="250"
+                                       VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colIdEmpresa"
+                                                 text="ID"
+                                                 prefWidth="60"/>
+
+                                    <TableColumn fx:id="colRutEmpresa"
+                                                 text="RUT"
+                                                 prefWidth="145"/>
+
+                                    <TableColumn fx:id="colRazonSocial"
+                                                 text="Razón social"
+                                                 prefWidth="250"/>
+
+                                    <TableColumn fx:id="colCorreoEmpresa"
+                                                 text="Correo"
+                                                 prefWidth="265"/>
+
+                                    <TableColumn fx:id="colTelefonoEmpresa"
+                                                 text="Teléfono"
+                                                 prefWidth="150"/>
+                                </columns>
+                            </TableView>
+
+                            <Label fx:id="lblMensajeEmpresa"
+                                   text="Administración de empresas clientes."
+                                   wrapText="true"
+                                   style="-fx-text-fill: #475569;"/>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <!-- ============================ -->
+                <!-- SALAS -->
+                <!-- ============================ -->
+
+                <Tab text="Salas">
+                    <content>
+                        <VBox spacing="12"
+                              style="-fx-background-color: #F5F7FB;">
+                            <padding>
+                                <Insets top="15" right="25"
+                                        bottom="15" left="25"/>
+                            </padding>
+
+                            <Label text="Gestión de Salas"
+                                   style="-fx-font-size: 23px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #172B4D;"/>
+
+                            <GridPane hgap="15" vgap="10">
+
+                                <Label text="Código"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+
+                                <TextField fx:id="txtCodigoSala"
+                                           promptText="Ej: EST-03"
+                                           prefWidth="180"
+                                           GridPane.columnIndex="0"
+                                           GridPane.rowIndex="1"/>
+
+                                <Label text="Nombre de la sala"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="0"/>
+
+                                <TextField fx:id="txtNombreSala"
+                                           promptText="Ej: Sala Oriente"
+                                           prefWidth="260"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="1"/>
+
+                                <Label text="Tipo de sala"
+                                       GridPane.columnIndex="2"
+                                       GridPane.rowIndex="0"/>
+
+                                <ComboBox fx:id="cboTipoSala"
+                                          promptText="Seleccione tipo"
+                                          prefWidth="200"
+                                          GridPane.columnIndex="2"
+                                          GridPane.rowIndex="1"/>
+
+                                <Label text="Capacidad"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="2"/>
+
+                                <TextField fx:id="txtCapacidadSala"
+                                           promptText="N° de personas"
+                                           prefWidth="180"
+                                           GridPane.columnIndex="0"
+                                           GridPane.rowIndex="3"/>
+
+                                <CheckBox fx:id="chkActivaSala"
+                                          text="Sala activa"
+                                          selected="true"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="3"/>
+                            </GridPane>
+
+                            <HBox spacing="10">
+                                <Button text="Registrar sala"
+                                        prefWidth="150"
+                                        onAction="#registrarSala"
+                                        style="-fx-background-color: #2563EB;
+                                               -fx-text-fill: white;"/>
+
+                                <Button text="Guardar cambios"
+                                        prefWidth="140"
+                                        onAction="#guardarCambiosSala"/>
+
+                                <Button text="Eliminar"
+                                        prefWidth="100"
+                                        onAction="#eliminarSala"/>
+
+                                <Button text="Limpiar"
+                                        prefWidth="100"
+                                        onAction="#limpiarFormularioSala"/>
+                            </HBox>
+
+                            <HBox spacing="12"
+                                  alignment="CENTER_LEFT">
+                                <Label text="Buscar sala:"/>
+
+                                <TextField fx:id="txtBuscarSala"
+                                           promptText="Buscar por código o nombre"
+                                           prefWidth="300"/>
+                            </HBox>
+
+                            <TableView fx:id="tablaSalas"
+                                       prefHeight="250"
+                                       VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colIdSala"
+                                                 text="ID"
+                                                 prefWidth="60"/>
+
+                                    <TableColumn fx:id="colCodigoSala"
+                                                 text="Código"
+                                                 prefWidth="120"/>
+
+                                    <TableColumn fx:id="colNombreSala"
+                                                 text="Nombre"
+                                                 prefWidth="245"/>
+
+                                    <TableColumn fx:id="colTipoSala"
+                                                 text="Tipo"
+                                                 prefWidth="200"/>
+
+                                    <TableColumn fx:id="colCapacidadSala"
+                                                 text="Capacidad"
+                                                 prefWidth="130"/>
+
+                                    <TableColumn fx:id="colActivaSala"
+                                                 text="Activa"
+                                                 prefWidth="100"/>
+                                </columns>
+                            </TableView>
+
+                            <Label fx:id="lblMensajeSala"
+                                   text="Administración de salas corporativas."
+                                   wrapText="true"
+                                   style="-fx-text-fill: #475569;"/>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <!-- ============================ -->
+                <!-- RESERVAS -->
+                <!-- ============================ -->
+
+                <Tab text="Reservas">
+                    <content>
+                        <VBox spacing="9"
+                              style="-fx-background-color: #F5F7FB;">
+                            <padding>
+                                <Insets top="12" right="20"
+                                        bottom="12" left="20"/>
+                            </padding>
+
+                            <Label text="Gestión de Reservas"
+                                   style="-fx-font-size: 23px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #172B4D;"/>
+
+                            <GridPane hgap="15" vgap="8">
+
+                                <!-- EMPRESA, SALA Y FECHA -->
+                                <Label text="Empresa cliente"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+
+                                <ComboBox fx:id="cboEmpresaReserva"
+                                          promptText="Seleccione empresa"
+                                          prefWidth="290"
+                                          GridPane.columnIndex="0"
+                                          GridPane.rowIndex="1"/>
+
+                                <Label text="Sala de reuniones"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="0"/>
+
+                                <ComboBox fx:id="cboSalaReserva"
+                                          promptText="Seleccione sala"
+                                          prefWidth="260"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="1"/>
+
+                                <Label text="Fecha de reunión"
+                                       GridPane.columnIndex="2"
+                                       GridPane.rowIndex="0"/>
+
+                                <DatePicker fx:id="dpFechaReserva"
+                                            prefWidth="180"
+                                            GridPane.columnIndex="2"
+                                            GridPane.rowIndex="1"/>
+
+                                <!-- HORARIO Y ASISTENTES -->
+                                <Label text="Hora de inicio (HH:mm)"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="2"/>
+
+                                <TextField fx:id="txtHoraReserva"
+                                           promptText="Ej: 09:00"
+                                           text="09:00"
+                                           prefWidth="150"
+                                           GridPane.columnIndex="0"
+                                           GridPane.rowIndex="3"/>
+
+                                <Label text="Duración (horas)"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="2"/>
+
+                                <TextField fx:id="txtDuracionReserva"
+                                           promptText="Entre 1 y 8"
+                                           text="1"
+                                           prefWidth="130"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="3"/>
+
+                                <Label text="Cantidad de asistentes"
+                                       GridPane.columnIndex="2"
+                                       GridPane.rowIndex="2"/>
+
+                                <TextField fx:id="txtAsistentesReserva"
+                                           promptText="N° de personas"
+                                           text="1"
+                                           prefWidth="150"
+                                           GridPane.columnIndex="2"
+                                           GridPane.rowIndex="3"/>
+
+                                <!-- SERVICIOS ADICIONALES -->
+                                <CheckBox fx:id="chkProyectorReserva"
+                                          text="Incluir proyector (+$4.000)"
+                                          GridPane.columnIndex="0"
+                                          GridPane.rowIndex="4"/>
+
+                                <CheckBox fx:id="chkAsistenciaReserva"
+                                          text="Asistencia técnica (+$15.000)"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="4"/>
+
+                                <Label fx:id="lblCostoReserva"
+                                       text="Costo estimado: —"
+                                       style="-fx-font-size: 14px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #172B4D;"
+                                       GridPane.columnIndex="2"
+                                       GridPane.rowIndex="4"/>
+                            </GridPane>
+
+                            <!-- ACCIONES PRINCIPALES -->
+                            <HBox spacing="8">
+                                <Button text="Registrar reserva"
+                                        onAction="#registrarReserva"
+                                        style="-fx-background-color: #2563EB;
+                                               -fx-text-fill: white;"/>
+
+                                <Button text="Guardar cambios"
+                                        onAction="#guardarCambiosReserva"/>
+
+                                <Button text="Eliminar"
+                                        onAction="#eliminarReserva"/>
+
+                                <Button text="Limpiar"
+                                        onAction="#limpiarFormularioReserva"/>
+                            </HBox>
+
+                            <!-- ESTADOS -->
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Estado:"/>
+
+                                <Button text="Confirmar"
+                                        onAction="#confirmarReserva"/>
+
+                                <Button text="Iniciar"
+                                        onAction="#iniciarReserva"/>
+
+                                <Button text="Finalizar"
+                                        onAction="#finalizarReserva"/>
+
+                                <Button text="Cancelar reserva"
+                                        onAction="#cancelarReserva"/>
+                            </HBox>
+
+                            <!-- BUSCADOR -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Buscar reserva:"/>
+
+                                <TextField fx:id="txtBuscarReserva"
+                                           promptText="Código, empresa, sala o estado"
+                                           prefWidth="340"/>
+                            </HBox>
+
+                            <!-- TABLA RESERVAS -->
+                            <TableView fx:id="tablaReservas"
+                                       prefHeight="180"
+                                       VBox.vgrow="ALWAYS">
+
+                                <columns>
+                                    <TableColumn fx:id="colIdReserva"
+                                                 text="ID"
+                                                 prefWidth="45"/>
+
+                                    <TableColumn fx:id="colCodigoReserva"
+                                                 text="Código"
+                                                 prefWidth="85"/>
+
+                                    <TableColumn fx:id="colEmpresaReserva"
+                                                 text="Empresa"
+                                                 prefWidth="155"/>
+
+                                    <TableColumn fx:id="colSalaReserva"
+                                                 text="Sala"
+                                                 prefWidth="160"/>
+
+                                    <TableColumn fx:id="colFechaReserva"
+                                                 text="Fecha"
+                                                 prefWidth="95"/>
+
+                                    <TableColumn fx:id="colHorarioReserva"
+                                                 text="Horario"
+                                                 prefWidth="115"/>
+
+                                    <TableColumn fx:id="colAsistentesReserva"
+                                                 text="Personas"
+                                                 prefWidth="75"/>
+
+                                    <TableColumn fx:id="colEstadoReserva"
+                                                 text="Estado"
+                                                 prefWidth="105"/>
+
+                                    <TableColumn fx:id="colCostoReserva"
+                                                 text="Costo"
+                                                 prefWidth="115"/>
+                                </columns>
+
+                            </TableView>
+
+                            <Label fx:id="lblMensajeReserva"
+                                   text="Selecciona una empresa y una sala para crear una reserva."
+                                   wrapText="true"
+                                   style="-fx-text-fill: #475569;"/>
+                        </VBox>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+
+    <!-- ESTADO DE MYSQL -->
+    <bottom>
+        <HBox style="-fx-background-color: #E2E8F0;">
+            <padding>
+                <Insets top="12" right="25"
+                        bottom="12" left="25"/>
+            </padding>
+
+            <Label fx:id="lblEstado"
+                   text="Verificando conexión con MySQL..."
+                   wrapText="true"
+                   style="-fx-font-size: 13px;
+                          -fx-text-fill: #334155;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
